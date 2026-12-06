@@ -1,6 +1,6 @@
 {
     "name": "manuxi/sulu-admin-extras-bundle",
-    "description": "Admin UI extensions for Sulu CMS - Property Resolvers and List Field Transformers",
+    "description": "Admin UI extensions for Sulu 3: field types, list transformers, block preview and form helpers",
     "type": "symfony-bundle",
     "homepage": "https://github.com/manuxi/SuluAdminExtrasBundle",
     "license": "MIT",
@@ -16,7 +16,10 @@
         "number-default",
         "star-rating",
         "slider-range",
-        "publish-state"
+        "media-picker",
+        "icon-selection",
+        "line-break",
+        "block-preview"
     ],
     "authors": [
         {
@@ -26,7 +29,7 @@
     ],
     "extra": {
         "branch-alias": {
-            "dev-main": "1.8.x-dev"
+            "dev-main": "1.9.x-dev"
         }
     },
     "require": {
