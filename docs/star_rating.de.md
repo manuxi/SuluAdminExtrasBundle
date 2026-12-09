@@ -27,14 +27,40 @@ Den Typ `star_rating` in der Formular-XML-Definition wird verwendet, um das Setz
     </params>
 </property>
 ```
-> [!IMPORTANT]
-> Der oben stehende Ausdruck **muss** verwendet werden, um `max_value` vom Service zu laden. `value="5"` hardzucodieren wird nicht empfohlen, wenn die globale Konfiguration genutzt werden soll.
+> [!NOTE]
+> Der Parameter ist optional: ohne ihn gilt `star_rating.max_value` aus der globalen Konfiguration. Der Ausdruck oben liest denselben Wert. Ein fester Wert wie `value="10"` gilt nur für dieses Feld.
 
 ### Parameter
 
 | Name        | Typ     | Standard | Beschreibung                                                              |
 |-------------|---------|----------|---------------------------------------------------------------------------|
 | `max_value` | Integer | `5`      | Die maximale Anzahl der Sterne (Skala). `5` oder `10` werden unterstützt. |
+
+---
+
+### Auswahlliste mit Sternen (`star_rating_select`)
+
+Der Typ `star_rating_select` zeigt die Bewertung als Auswahlliste, in der jede Option als Sterne dargestellt wird. Die Optionen liefert der Service `sulu_admin_extras.rating_selection`:
+
+```xml
+<property name="rating" type="star_rating_select">
+    <meta>
+        <title lang="en">Rating</title>
+        <title lang="de">Bewertung</title>
+    </meta>
+    <params>
+        <param name="default_value" type="expression" value="service('sulu_admin_extras.rating_selection').getDefaultValue()"/>
+        <param name="values" type="expression" value="service('sulu_admin_extras.rating_selection').getValues()"/>
+        <param name="show_text" value="false"/>
+    </params>
+</property>
+```
+
+| Name        | Typ     | Standard | Beschreibung |
+|-------------|---------|----------|--------------|
+| `values`    | Liste   | –        | Die Optionen, meist über `getValues()` aus der globalen Konfiguration. |
+| `max_value` | Integer | global   | Skala für die Sterne; ohne Angabe `star_rating.max_value`. |
+| `show_text` | Boolean | `true`   | `false` blendet den Text neben den Sternen aus. |
 
 ---
 
@@ -75,6 +101,7 @@ Projektweite Standardwerte können in `config/packages/sulu_admin_extras.yaml` f
 ```yaml
 sulu_admin_extras:
     star_rating:
+        show_value: true # Zahl (z.B. 4/5) neben den Sternen in der Liste
         max_value: 5
         default_value: 3
         use_star_symbols: false # Verwendet ★ / ☆ Unicode-Symbole in Dropdown-Auswahlfeldern

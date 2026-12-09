@@ -4,6 +4,10 @@
     "type": "symfony-bundle",
     "homepage": "https://github.com/manuxi/SuluAdminExtrasBundle",
     "license": "MIT",
+    "support": {
+        "issues": "https://github.com/manuxi/SuluAdminExtrasBundle/issues",
+        "source": "https://github.com/manuxi/SuluAdminExtrasBundle"
+    },
     "keywords": [
         "sulu",
         "admin",

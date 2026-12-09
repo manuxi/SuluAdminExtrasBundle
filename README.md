@@ -120,9 +120,28 @@ Keep `sulu-admin-extras-bundle` as the sole JavaScript provider for the shared s
 ---
 
 ## ⚙️ Configuration
-You can copy the default configuration file:
-```bash
-cp vendor/manuxi/sulu-admin-extras-bundle/src/Resources/config/default.yaml config/packages/sulu_admin_extras.yaml
+The bundle loads its defaults itself (`src/Resources/config/default.yaml`, palettes included). To change something, create `config/packages/sulu_admin_extras.yaml` with only the keys you want to override, for example:
+```yaml
+sulu_admin_extras:
+    publish_state_indicator:
+        enable_offset: true
 ```
 
 See [docs](docs/) for detailed configuration options.
+
+## 🧩 JavaScript API
+
+Besides the transformers and field types (see `export` in `src/Resources/js/index.js`), the bundle provides a drawer that slides in from the right. It is available as `window.suluAdminExtras.Drawer`, `.drawerStore` and `.drawerRegistry`, or as imports from `sulu-admin-extras-bundle`:
+
+```javascript
+import {drawerRegistry, drawerStore} from 'sulu-admin-extras-bundle';
+
+// a React component that gets the props and onClose
+drawerRegistry.add('my_details', MyDetails);
+
+// open and close
+drawerStore.openDrawer('my_details', {id: 42});
+drawerStore.closeDrawer();
+```
+
+The drawer itself (`<Drawer />`) is not mounted by the bundle; render it once in the view that uses it.

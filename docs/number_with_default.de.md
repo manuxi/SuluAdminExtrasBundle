@@ -1,6 +1,6 @@
 # Number With Default (Zahl mit Standardwert)
 
-Der Content Type **Number With Default** ist ein Standard-Zahleingabefeld, das die Definition eines Fallback-Wertes ermöglicht. Dieser Wert wird verwendet/gespeichert, wenn das Feld leer gelassen wird.
+Der Content Type **Number With Default** ist ein Standard-Zahleingabefeld, das die Definition eines Fallback-Wertes ermöglicht. Bleibt das Feld leer, zeigt der Admin den Standardwert an, und die Website bekommt ihn vom Resolver. Gespeichert wird er nicht: ein leeres Feld bleibt leer, ein späterer anderer Standardwert gilt also auch für ältere Inhalte.
 
 ![img.png](img/number_with_default.de.png)
 
@@ -29,3 +29,8 @@ Verwenden des Typs `number_with_default` als Property.
 | Name            | Typ     | Standard | Beschreibung |
 |-----------------|---------|----------|--------------|
 | `default_value` | Zahl    | `null`   | Der Wert, der verwendet wird, wenn das Eingabefeld leer bleibt. |
+| `min`           | Zahl    | –        | Kleinster erlaubter Wert. |
+| `max`           | Zahl    | –        | Größter erlaubter Wert. |
+| `step`          | Zahl    | –        | Schrittweite der Pfeiltasten. |
+
+Das Feld nimmt ganze Zahlen an.

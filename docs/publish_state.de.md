@@ -23,6 +23,26 @@ Er wird typischerweise mit einer Eigenschaft wie `publishedState` verbunden.
 
 Dieser Transformer akzeptiert keine XML-Parameter.
 
-## Anpassung
+## Konfiguration
 
-Die Farben und Logik entsprechen dem Sulu-Standard (Gelb für Entwurf, Grün für Veröffentlicht).
+Ohne Einstellungen entsprechen die Farben dem Sulu-Standard (Grün für Veröffentlicht, Gelb für Entwurf und Nicht veröffentlicht). In `config/packages/sulu_admin_extras.yaml`:
+
+```yaml
+sulu_admin_extras:
+    publish_state_indicator:
+        enabled: true
+        draft_color: '#ffc107'
+        published_color: '#198754'
+        not_published_color: '#6c757d'
+        enable_offset: false
+        offset_width: 28
+```
+
+| Option | Standard | Beschreibung |
+|--------|----------|--------------|
+| `enabled` | `true` | `false` zeigt keine Punkte; Sulu zeigt dann wieder seinen eigenen Indikator. |
+| `draft_color` | `null` | CSS-Farbe des zweiten Punkts bei einem Entwurf; `null` = Sulus Gelb. |
+| `published_color` | `null` | CSS-Farbe des Punkts für Veröffentlicht; `null` = Sulus Grün. |
+| `not_published_color` | `null` | CSS-Farbe des Punkts für Nicht veröffentlicht; `null` = Sulus Gelb. |
+| `enable_offset` | `false` | Rückt die Punkte ein, wenn keine eigene Spalte `ghost_locale_indicator` daneben steht; Zeilen mit Ghost-Sprache bleiben ohne Einzug. |
+| `offset_width` | `28` | Breite des Einzugs in Pixeln. |
