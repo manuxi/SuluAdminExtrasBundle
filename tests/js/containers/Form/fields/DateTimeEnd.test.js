@@ -27,6 +27,7 @@ jest.mock('sulu-admin-bundle/services/Requester', () => ({
 }));
 
 import DateTimeEnd from '../../../../../src/Resources/js/containers/Form/fields/DateTimeEnd';
+import Requester from 'sulu-admin-bundle/services/Requester';
 
 describe('DateTimeEnd', () => {
     const createFormInspector = (data = {}) => ({
@@ -155,5 +156,29 @@ describe('DateTimeEnd', () => {
         );
 
         expect(wrapper.find('[data-testid="date-picker"]').length).toBe(1);
+    });
+
+    test('The collision check reads the end from the field itself, whatever its name', () => {
+        const formInspector = createFormInspector({
+            start: '2025-06-15T10:00:00',
+            finish: '2025-06-15T11:00:00',
+            resource: 3,
+        });
+
+        const wrapper = mount(
+            <DateTimeEnd
+                {...fieldTypeDefaultProps}
+                dataPath="/finish"
+                formInspector={formInspector}
+                schemaOptions={{collision_check_url: {value: '/admin/api/collisions'}}}
+                value="2025-06-15T11:00:00"
+            />
+        );
+
+        wrapper.instance().checkCollision();
+
+        const url = Requester.get.mock.calls[Requester.get.mock.calls.length - 1][0];
+        expect(url).toContain('end=2025-06-15T11%3A00%3A00');
+        expect(url).toContain('exclude=1');
     });
 });

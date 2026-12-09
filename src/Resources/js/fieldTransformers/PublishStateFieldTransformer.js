@@ -9,13 +9,40 @@ class PublishStateFieldTransformer {
 
     constructor(config: Object = {}) {
         this.config = {
+            enabled: true,
             enable_offset: false,
             offset_width: 28,
+            draft_color: null,
+            published_color: null,
+            not_published_color: null,
             ...config,
         };
     }
 
+    // Configured colors as CSS variables; without one the SCSS keeps Sulu's colors.
+    colorVariables(): { [string]: string } {
+        const variables = {};
+        const colors = {
+            '--publish-state-draft': this.config.draft_color,
+            '--publish-state-published': this.config.published_color,
+            '--publish-state-not-published': this.config.not_published_color,
+        };
+
+        Object.keys(colors).forEach((name) => {
+            if (colors[name]) {
+                variables[name] = colors[name];
+            }
+        });
+
+        return variables;
+    }
+
     transform(value: *, parameters: { [string]: any }, context: Object): Node {
+        // Switched off: no dots, Sulu's own indicator stays visible.
+        if (this.config.enabled === false) {
+            return null;
+        }
+
         const styles = publishStateFieldTransformerStyles;
 
         let publishedState = value;
@@ -56,15 +83,17 @@ class PublishStateFieldTransformer {
         const containerClass = needsOffset
             ? `${styles.stateIndicator} ${styles.withOffset}`
             : styles.stateIndicator;
-        const containerStyle = needsOffset ? {
-            '--offset-width': `${this.config.offset_width}px`
-        } : undefined;
+        const style = {
+            ...this.colorVariables(),
+            ...(needsOffset ? {'--offset-width': `${this.config.offset_width}px`} : {}),
+        };
+        const containerStyle = Object.keys(style).length > 0 ? style : undefined;
 
         if (isDraft) {
             return (
                 <span className={containerClass} style={containerStyle} title={label} data-admin-extras-indicator="publish">
                     <span className={`${styles.stateDot} ${styles.published}`} />
-                    <span className={`${styles.stateDot} ${styles.unpublished}`} />
+                    <span className={`${styles.stateDot} ${styles.draft}`} />
                 </span>
             );
         }

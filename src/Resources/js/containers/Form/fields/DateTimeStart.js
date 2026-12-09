@@ -116,11 +116,11 @@ class DateTimeStart extends AbstractDateTime {
                 const updates = {};
 
                 if (response.end) {
-                    updates['end'] = moment(response.end).format('YYYY-MM-DDTHH:mm:ss');
+                    updates[this.getEndField()] = moment(response.end).format('YYYY-MM-DDTHH:mm:ss');
                 }
 
                 if (response.defaultResource) {
-                    updates['resource'] = response.defaultResource;
+                    updates[this.getResourceField()] = response.defaultResource;
                 }
 
                 if (Object.keys(updates).length > 0) {
@@ -132,6 +132,14 @@ class DateTimeStart extends AbstractDateTime {
         })).catch(e => {
             console.error('Failed to load defaults from API', e);
         });
+    }
+
+    getEndField() {
+        return this.props.schemaOptions?.end_date_field?.value || 'end';
+    }
+
+    getResourceField() {
+        return this.props.schemaOptions?.resource_field?.value || 'resource';
     }
 
     getValidateTimeUrl() {
@@ -200,13 +208,15 @@ class DateTimeStart extends AbstractDateTime {
     afterChange(value) {
         const { formInspector, schemaOptions } = this.props;
 
-        const endDateField = schemaOptions?.end_date_field?.value || 'end';
+        const endDateField = this.getEndField();
         const defaultDuration = parseInt(schemaOptions?.default_duration?.value || 15, 10);
         const autoUpdate = schemaOptions?.auto_update?.value || 'always';
 
         if (value && formInspector && autoUpdate !== 'never') {
             try {
-                const currentEndDate = formInspector.getValueByPath(endDateField);
+                // Sulu reads values by JSON pointer, which needs the leading slash
+                const endDatePath = endDateField.startsWith('/') ? endDateField : '/' + endDateField;
+                const currentEndDate = formInspector.getValueByPath(endDatePath);
 
                 if (autoUpdate === 'initial' && currentEndDate) {
                     return;

@@ -145,4 +145,59 @@ describe('PublishStateFieldTransformer', () => {
 
         expect(container.querySelector('[title="sulu_admin_extras.published"]').className).not.toContain('withOffset');
     });
+
+    // --- enabled ---
+
+    test('enabled false renders nothing, so Sulu keeps its own indicator', () => {
+        const transformer = new PublishStateFieldTransformer({enabled: false});
+
+        expect(transformer.transform(true, {}, {})).toBeNull();
+        expect(transformer.transform(false, {}, {livePublished: true, workflowPlace: 'draft'})).toBeNull();
+    });
+
+    // --- colors ---
+
+    test('Without configured colors no style is set', () => {
+        const transformer = new PublishStateFieldTransformer({draft_color: null, published_color: null});
+        const result = transformer.transform(true, {}, {});
+        const {container} = rtlRender(<div>{result}</div>);
+
+        expect(container.querySelector('[data-admin-extras-indicator]').getAttribute('style')).toBeNull();
+    });
+
+    test('Configured colors become CSS variables of the indicator', () => {
+        const transformer = new PublishStateFieldTransformer({
+            draft_color: '#ff9900',
+            published_color: '#00aa00',
+            not_published_color: '#999999',
+        });
+        const result = transformer.transform(false, {}, {livePublished: true, workflowPlace: 'draft'});
+        const {container} = rtlRender(<div>{result}</div>);
+        const indicator = container.querySelector('[title="sulu_admin_extras.draft"]');
+
+        expect(indicator.style.getPropertyValue('--publish-state-draft')).toBe('#ff9900');
+        expect(indicator.style.getPropertyValue('--publish-state-published')).toBe('#00aa00');
+        expect(indicator.style.getPropertyValue('--publish-state-not-published')).toBe('#999999');
+    });
+
+    test('A draft shows the published dot and the draft dot', () => {
+        const transformer = new PublishStateFieldTransformer();
+        const result = transformer.transform(false, {}, {livePublished: true, workflowPlace: 'draft'});
+        const {container} = rtlRender(<div>{result}</div>);
+        const dots = container.querySelectorAll('[title="sulu_admin_extras.draft"] > span');
+
+        expect(dots).toHaveLength(2);
+        expect(dots[0].className).toContain('published');
+        expect(dots[1].className).toContain('draft');
+    });
+
+    test('Colors and offset are combined', () => {
+        const transformer = new PublishStateFieldTransformer({enable_offset: true, offset_width: 30, published_color: 'green'});
+        const result = transformer.transform(true, {}, {});
+        const {container} = rtlRender(<div>{result}</div>);
+        const indicator = container.querySelector('[title="sulu_admin_extras.published"]');
+
+        expect(indicator.style.getPropertyValue('--offset-width')).toBe('30px');
+        expect(indicator.style.getPropertyValue('--publish-state-published')).toBe('green');
+    });
 });
