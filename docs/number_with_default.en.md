@@ -33,4 +33,4 @@ Use the `number_with_default` type in your property definitions.
 | `max`           | numeric | –       | Largest allowed value. |
 | `step`          | numeric | –       | Step of the arrow keys. |
 
-The field takes whole numbers.
+The field also takes decimal numbers (`step="0.5"` allows them with the arrow keys as well). An empty field shows the default in grey as placeholder ("Default: 10", translated de/en).

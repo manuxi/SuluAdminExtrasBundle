@@ -140,6 +140,7 @@ sulu_admin_extras:
     block_preview_selected: "selected"
     block_preview_entries: "Entries"
     block_preview_untitled: "Untitled"
+    number_with_default_placeholder: "Default: {value}"
     block_preview_account: "Organization"
     block_preview_contact: "Contact"
     block_preview_snippet: "Snippet"
