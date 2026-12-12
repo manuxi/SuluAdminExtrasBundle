@@ -9,6 +9,7 @@ All notable changes to this bundle. Versions follow [Semantic Versioning](https:
 - Media Picker: the button and the dialog say "Remove selection"; they used Sulu's texts for deleting the media, although only the selection of the field is removed.
 - DateTime Start/End: `auto_update: initial` no longer overwrites an end that is already set (the end was read without the leading slash of the JSON pointer and always looked empty). The default values of `defaults_api_url` go to the fields named in `end_date_field` and the new `resource_field` instead of the fixed `end` and `resource`; `datetime_end` reads its own value instead of the field `end`.
 - `ColorPaletteProvider::getColor()` returns the fallback for an unknown key instead of the first color of the palette.
+- Number With Default: an empty field shows the default as translated placeholder ("Standard: 10" / "Default: 10") instead of filling it in; before, the placeholder was fixed German and never visible, and emptying the field put the default back at once. Decimal numbers are kept instead of cut to whole numbers.
 
 ### Removed
 - `Resources/config/services.xml`, which was never loaded.

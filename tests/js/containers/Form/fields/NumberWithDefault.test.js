@@ -23,6 +23,10 @@ jest.mock('sulu-admin-bundle/components', () => ({
     }),
 }));
 
+jest.mock('sulu-admin-bundle/utils/Translator', () => ({
+    translate: jest.fn((key, parameters) => key + ':' + JSON.stringify(parameters)),
+}));
+
 import NumberWithDefault from '../../../../../src/Resources/js/containers/Form/fields/NumberWithDefault';
 
 describe('NumberWithDefault', () => {
@@ -43,7 +47,7 @@ describe('NumberWithDefault', () => {
         expect(input.prop('value')).toBe(42);
     });
 
-    test('Should use default_value when value is undefined', () => {
+    test('Should leave the field empty and show the default as translated placeholder', () => {
         const wrapper = mount(
             <NumberWithDefault
                 {...fieldTypeDefaultProps}
@@ -52,19 +56,32 @@ describe('NumberWithDefault', () => {
             />
         );
 
-        expect(wrapper.find('input').prop('value')).toBe(10);
+        const input = wrapper.find('input');
+        expect(input.prop('value')).toBe('');
+        expect(input.prop('placeholder')).toBe('sulu_admin_extras.number_with_default_placeholder:{"value":10}');
     });
 
-    test('Should show placeholder with default value', () => {
+    test('Should show a default of 0 as placeholder', () => {
         const wrapper = mount(
             <NumberWithDefault
                 {...fieldTypeDefaultProps}
                 value={undefined}
-                schemaOptions={{default_value: {value: 5}}}
+                schemaOptions={{default_value: {value: 0}}}
             />
         );
 
-        expect(wrapper.find('input').prop('placeholder')).toBe('Standard: 5');
+        expect(wrapper.find('input').prop('placeholder')).toBe('sulu_admin_extras.number_with_default_placeholder:{"value":0}');
+    });
+
+    test('Should show no placeholder without default value', () => {
+        const wrapper = mount(
+            <NumberWithDefault
+                {...fieldTypeDefaultProps}
+                value={undefined}
+            />
+        );
+
+        expect(wrapper.find('input').prop('placeholder')).toBeUndefined();
     });
 
     test('Should pass min, max, step from schemaOptions', () => {
@@ -130,6 +147,22 @@ describe('NumberWithDefault', () => {
 
         expect(onChange).toHaveBeenCalledWith(42);
         expect(onFinish).toHaveBeenCalled();
+    });
+
+    test('Should keep decimal numbers', () => {
+        const onChange = jest.fn();
+
+        const {container} = rtlRender(
+            <NumberWithDefault
+                {...fieldTypeDefaultProps}
+                onChange={onChange}
+                value={5}
+            />
+        );
+
+        fireEvent.change(container.querySelector('input'), {target: {value: '2.5'}});
+
+        expect(onChange).toHaveBeenCalledWith(2.5);
     });
 
     test('Should call onChange with undefined for empty input', () => {

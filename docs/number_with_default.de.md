@@ -33,4 +33,4 @@ Verwenden des Typs `number_with_default` als Property.
 | `max`           | Zahl    | –        | Größter erlaubter Wert. |
 | `step`          | Zahl    | –        | Schrittweite der Pfeiltasten. |
 
-Das Feld nimmt ganze Zahlen an.
+Das Feld nimmt auch Dezimalzahlen an (`step="0.5"` erlaubt sie auch über die Pfeiltasten). Ein leeres Feld zeigt den Standardwert grau als Platzhalter („Standard: 10“, übersetzt de/en).
