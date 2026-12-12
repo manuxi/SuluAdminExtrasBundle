@@ -10,7 +10,9 @@ Ein einfacher Listen-Feld-Transformer, der einen farbigen Kreis (Punkt) in Liste
 
 ```xml
 <property name="color" visibility="always" translation="app.color">
-    <tag name="sulu_admin.list_field_transformer" type="color_dot"/>
+    <field-name>color</field-name>
+    <entity-name>%sulu.model.example.class%</entity-name>
+    <transformer type="color_dot"/>
 </property>
 ```
 

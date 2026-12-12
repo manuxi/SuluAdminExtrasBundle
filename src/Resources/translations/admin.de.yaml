@@ -140,6 +140,7 @@ sulu_admin_extras:
     block_preview_selected: "ausgewählt"
     block_preview_entries: "Einträge"
     block_preview_untitled: "Ohne Titel"
+    number_with_default_placeholder: "Standard: {value}"
     block_preview_account: "Organisation"
     block_preview_contact: "Kontakt"
     block_preview_snippet: "Schnipsel"
@@ -157,3 +158,9 @@ sulu_admin_extras:
     block_preview_link_media: "Medium"
     block_preview_link_article: "Artikel"
     block_preview_link_event: "Veranstaltung"
+
+    # MediaPicker: removes the selection only, the file stays in the media library
+    media_picker:
+        remove_selection: "Auswahl entfernen"
+        remove_selection_title: "Auswahl entfernen?"
+        remove_selection_text: "Das Medium wird nur aus diesem Feld entfernt. Die Datei bleibt in der Medienbibliothek."

@@ -1,6 +1,6 @@
 # DateTime Start / End
 
-A linked pair of date-time pickers designed for scheduling scenarios. `datetime_start` can auto-calculate the end time, validate against business hours, and find the next available slot. `datetime_end` validates that it is not before the start time.
+A linked pair of date-time pickers designed for scheduling scenarios. `datetime_start` can auto-calculate the end time, load default values from an API, and validate against business hours. `datetime_end` validates that it is not before the start time.
 
 Both extend `AbstractDateTime`, which provides a Sulu DatePicker with date + time format and support for `default_value` via `schemaOptions`.
 
@@ -47,8 +47,8 @@ Both extend `AbstractDateTime`, which provides a Sulu DatePicker with date + tim
 ### datetime_start
 
 - **Auto end-time**: When the start is changed, the end field is automatically set to `start + default_duration`
-- **Business hours validation**: If `defaults_api_url` and `validate_time_url` are set, loads default times and validates against configured business hours via API endpoints
-- **Next available slot**: On initial load (no value), automatically finds the next available time slot within business hours
+- **Default values**: If `defaults_api_url` is set and the field is empty, it loads start, end and resource from there when the form opens
+- **Business hours validation**: If `validate_time_url` is set, every start is checked against this endpoint
 - **Minute stepping**: Configurable via `step` param (default: 15 minutes)
 - **Warning display**: Shows a yellow warning if the selected time falls outside business hours
 
@@ -67,7 +67,8 @@ Both extend `AbstractDateTime`, which provides a Sulu DatePicker with date + tim
 | Param | Type | Default | Description |
 |-------|------|---------|-------------|
 | `step` | `integer` | `15` | Minute stepping for the time picker |
-| `end_date_field` | `string` | `'end'` | Name of the end date field to auto-update |
+| `end_date_field` | `string` | `'end'` | Name of the end date field for the auto-update and the default values |
+| `resource_field` | `string` | `'resource'` | Name of the field that gets `defaultResource` from the default values |
 | `default_duration` | `integer` | `15` | Duration in minutes to add for auto end-time |
 | `auto_update` | `string` | `'always'` | When to auto-update: `'always'`, `'initial'` (only if end is empty), `'never'` |
 | `defaults_api_url` | `string` | — | API endpoint URL for loading default start/end times |
@@ -100,10 +101,9 @@ Format: `YYYY-MM-DDTHH:mm:ss`
 
 When `defaults_api_url` and `validate_time_url` are configured, the component:
 
-1. Loads default start/end times via `defaults_api_url`
-2. Validates the selected time by calling `validate_time_url`, which returns `{valid: boolean, strict: boolean}`
-3. Shows a yellow warning if the selected time is outside business hours (non-strict) or a red error (strict)
-4. On initial load, calls `findNextAvailableSlot()` to auto-select the next valid time within a 7-day window
+1. If the field is empty, requests `defaults_api_url` with GET. The answer `{start, end, defaultResource}` (all optional) sets the start, the field named in `end_date_field` and the field named in `resource_field`
+2. Sends every start to `validate_time_url` as `?datetime=YYYY-MM-DDTHH:mm:ss`. The answer is `{valid: boolean, strict: boolean}`
+3. Shows a yellow warning if the selected time is outside business hours (non-strict) or a red error that blocks saving (strict)
 
 ---
 

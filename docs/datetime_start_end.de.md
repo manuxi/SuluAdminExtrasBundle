@@ -1,6 +1,6 @@
 # DateTime Start / End
 
-Ein verknüpftes Paar von Datum-Zeit-Pickern für Terminplanungs-Szenarien. `datetime_start` kann die Endzeit automatisch berechnen, gegen Geschäftszeiten validieren und den nächsten freien Slot finden. `datetime_end` prüft, dass die Endzeit nicht vor der Startzeit liegt.
+Ein verknüpftes Paar von Datum-Zeit-Pickern für Terminplanungs-Szenarien. `datetime_start` kann die Endzeit automatisch berechnen, Vorgabewerte von einer API laden und gegen Geschäftszeiten prüfen. `datetime_end` prüft, dass die Endzeit nicht vor der Startzeit liegt.
 
 Beide erweitern `AbstractDateTime`, das einen Sulu-DatePicker mit Datum + Zeit-Format und `default_value`-Unterstützung über `schemaOptions` bereitstellt.
 
@@ -47,8 +47,8 @@ Beide erweitern `AbstractDateTime`, das einen Sulu-DatePicker mit Datum + Zeit-F
 ### datetime_start
 
 - **Automatische Endzeit**: Bei Änderung des Starts wird das End-Feld automatisch auf `Start + default_duration` gesetzt
-- **Geschäftszeiten-Validierung**: Bei gesetzten `defaults_api_url` und `validate_time_url` werden Standard-Zeiten geladen und gegen konfigurierte Geschäftszeiten via API-Endpunkte validiert
-- **Nächster freier Slot**: Beim ersten Laden (kein Wert) wird automatisch der nächste verfügbare Zeitslot innerhalb der Geschäftszeiten im 7-Tage-Fenster gesucht
+- **Vorgabewerte**: Ist `defaults_api_url` gesetzt und das Feld leer, lädt es beim Öffnen Start, Ende und Ressource von dort
+- **Geschäftszeiten-Validierung**: Ist `validate_time_url` gesetzt, prüft es jeden Start über diesen Endpunkt
 - **Minuten-Schrittweite**: Konfigurierbar über `step`-Parameter (Standard: 15 Minuten)
 - **Warnhinweis**: Zeigt eine gelbe Warnung an, wenn die gewählte Zeit außerhalb der Geschäftszeiten liegt
 
@@ -67,7 +67,8 @@ Beide erweitern `AbstractDateTime`, das einen Sulu-DatePicker mit Datum + Zeit-F
 | Parameter | Typ | Standard | Beschreibung |
 |-----------|-----|----------|--------------|
 | `step` | `integer` | `15` | Minuten-Schrittweite für den Zeitpicker |
-| `end_date_field` | `string` | `'end'` | Name des End-Datum-Feldes für Auto-Update |
+| `end_date_field` | `string` | `'end'` | Name des End-Datum-Feldes für Auto-Update und Vorgabewerte |
+| `resource_field` | `string` | `'resource'` | Name des Feldes, das `defaultResource` aus den Vorgabewerten bekommt |
 | `default_duration` | `integer` | `15` | Dauer in Minuten für die automatische Endzeit |
 | `auto_update` | `string` | `'always'` | Wann Auto-Update: `'always'`, `'initial'` (nur wenn Ende leer), `'never'` |
 | `defaults_api_url` | `string` | — | API-Endpunkt-URL zum Laden der Standard-Start-/Endzeiten |
@@ -100,10 +101,9 @@ Format: `YYYY-MM-DDTHH:mm:ss`
 
 Bei konfigurierten `defaults_api_url` und `validate_time_url` wird die Komponente:
 
-1. Standard-Start-/Endzeiten über `defaults_api_url` laden
-2. Die gewählte Zeit durch Aufruf von `validate_time_url` validieren, die `{valid: boolean, strict: boolean}` zurückgibt
-3. Eine gelbe Warnung anzeigen, wenn die gewählte Zeit außerhalb der Geschäftszeiten liegt (nicht-strikt), oder einen roten Fehler (strikt)
-4. Beim ersten Laden `findNextAvailableSlot()` aufrufen, um den nächsten gültigen Zeitslot im 7-Tage-Fenster zu wählen
+1. Ist das Feld leer, `defaults_api_url` per GET abfragen. Die Antwort `{start, end, defaultResource}` (alle optional) setzt den Start, das Feld aus `end_date_field` und das Feld aus `resource_field`
+2. Jeden Start an `validate_time_url` schicken, als `?datetime=YYYY-MM-DDTHH:mm:ss`. Die Antwort ist `{valid: boolean, strict: boolean}`
+3. Eine gelbe Warnung anzeigen, wenn die gewählte Zeit außerhalb der Geschäftszeiten liegt (nicht-strikt), oder einen roten Fehler, der das Speichern verhindert (strikt)
 
 ---
 

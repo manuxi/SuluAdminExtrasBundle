@@ -32,9 +32,11 @@ Der **Percent Bar** ist ein List Transformer, der einen numerischen Wert (0-100)
 |------------------|---------|-------------|--------------|
 | `max_value`      | Integer | `100`       | Der Wert, der als 100% betrachtet wird. |
 | `show_value`     | Boolean | `true`      | Zeigt den Prozentsatz als Text an (z.B. "75%"). |
-| `value_position` | String  | `'outside'` | `'inside'` (im Balken) oder `'outside'` (daneben). |
+| `value_position` | String  | `'outside'` | `'inside'` (im Balken, ab `height` 14), `'outside'` (daneben) oder `'none'` (kein Text). |
+| `value_color`    | Hex     | `#000000`   | Textfarbe des Werts im Balken. |
 | `height`         | Integer | `16`        | Höhe des Balkens in Pixeln. |
 | `use_gradient`   | Boolean | `true`      | Verwendet einen Farbverlauf (Rot zu Grün). |
+| `gradient_mode`  | String  | `'interpolate'` | `'interpolate'` (stufenloser Verlauf) oder `'steps'` (eine Farbe je Wertebereich). |
 | `color`          | Hex     | `#52b6ca`   | Farbe, falls kein Verlauf verwendet wird. |
 | `animate`        | Boolean | `true`      | Animiert die Breite beim Laden. |
 

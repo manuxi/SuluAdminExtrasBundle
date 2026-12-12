@@ -67,17 +67,7 @@ class ColorPaletteProvider
      */
     public function getColor(string $paletteName, string $key, string $fallback = '#cccccc'): string
     {
-        if (!isset($this->palettes[$paletteName][$key])) {
-            // Try to find in palette with fallback to first entry
-            if (isset($this->palettes[$paletteName])) {
-                $firstKey = array_key_first($this->palettes[$paletteName]);
-                if ($firstKey !== null) {
-                    return $this->palettes[$paletteName][$firstKey]['color'] ?? $fallback;
-                }
-            }
-            return $fallback;
-        }
-
+        // An unknown key gets the fallback, not the first color of the palette: it would look like a real value.
         return $this->palettes[$paletteName][$key]['color'] ?? $fallback;
     }
 

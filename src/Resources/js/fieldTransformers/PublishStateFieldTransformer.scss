@@ -39,12 +39,17 @@ tr:has([data-admin-extras-indicator="publish"]) {
     margin-right: 8px;
 }
 
+/* Colors from sulu_admin_extras.publish_state_indicator.*_color, otherwise Sulu's */
 .published {
-    background-color: $mantis;
+    background-color: var(--publish-state-published, $mantis);
 }
 
 .unpublished {
-    background-color: $gold;
+    background-color: var(--publish-state-not-published, $gold);
+}
+
+.draft {
+    background-color: var(--publish-state-draft, $gold);
 }
 
 .stateIndicator .stateDot + .stateDot {

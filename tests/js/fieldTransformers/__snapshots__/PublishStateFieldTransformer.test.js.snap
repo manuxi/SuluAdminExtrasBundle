@@ -11,7 +11,7 @@ exports[`PublishStateFieldTransformer Render draft state (snapshot) 1`] = `
       class="stateDot published"
     />
     <span
-      class="stateDot unpublished"
+      class="stateDot draft"
     />
   </span>
 </div>

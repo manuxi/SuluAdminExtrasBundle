@@ -2,6 +2,26 @@
 
 All notable changes to this bundle. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.10.0] - 2026-12-12
+
+### Fixed
+- Publish State: `enabled`, `draft_color`, `published_color` and `not_published_color` take effect. `enabled: false` shows no dots, so Sulu's own indicator stays; the colors become CSS variables. The color defaults are now `null` (Sulu's green and yellow, as before).
+- Media Picker: the button and the dialog say "Remove selection"; they used Sulu's texts for deleting the media, although only the selection of the field is removed.
+- DateTime Start/End: `auto_update: initial` no longer overwrites an end that is already set (the end was read without the leading slash of the JSON pointer and always looked empty). The default values of `defaults_api_url` go to the fields named in `end_date_field` and the new `resource_field` instead of the fixed `end` and `resource`; `datetime_end` reads its own value instead of the field `end`.
+- `ColorPaletteProvider::getColor()` returns the fallback for an unknown key instead of the first color of the palette.
+- Number With Default: an empty field shows the default as translated placeholder ("Standard: 10" / "Default: 10") instead of filling it in; before, the placeholder was fixed German and never visible, and emptying the field put the default back at once. Decimal numbers are kept instead of cut to whole numbers.
+
+### Changed
+- Branch alias `1.10.x-dev`.
+
+### Removed
+- `Resources/config/services.xml`, which was never loaded.
+
+### Documentation
+- Corrected: Color Dot list XML, DateTime Start/End (default values, no "next free slot", parameters of the endpoints), Number With Default (not saved, `min`/`max`/`step`), Star Rating (`max_value` optional, `star_rating_select`, `show_value`), Percent Bar (`value_color`, `gradient_mode`, `value_position: none`), Slider Range (`display_mode`, `show_labels`), Publish State options.
+- README: configuration needs no copy of `default.yaml`; JavaScript API of the drawer.
+- `composer.json`: support links.
+
 ## [1.9.0] - 2026-12-06
 
 Collects the features and fixes of 1.8.1 to 1.8.7 as a minor release. No code changes compared to 1.8.7.

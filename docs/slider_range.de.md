@@ -35,3 +35,5 @@ Der Typ `slider_range` wird folgendermaßen verwendet:
 | `max`           | Integer | `100`    | Der Maximalwert des Reglers. |
 | `step`          | Integer | `1`      | Die Schrittweite beim Verschieben. |
 | `default_value` | Integer | `null`   | Der vorausgewählte Wert, falls das Feld leer ist. |
+| `display_mode`  | String  | `input`  | Anzeige des Werts: `input` (Eingabefeld daneben), `floating` (über dem Regler), `inline` (zwischen Min und Max), `below` (darunter), `none` (keine). |
+| `show_labels`   | Boolean | `true`   | Min- und Max-Wert unter dem Regler; bei `display_mode` `none` standardmäßig `false`. |

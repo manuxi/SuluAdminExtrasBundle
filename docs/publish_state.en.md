@@ -23,6 +23,26 @@ It typically connects to a property like `publishedState`.
 
 This transformer does not accept XML parameters.
 
-## Customization
+## Configuration
 
-The colors and logic are generally handled internally to match Sulu's standard UI (Yellow for Draft, Green for Published).
+Without settings the colors match Sulu's standard UI (green for published, yellow for draft and not published). In `config/packages/sulu_admin_extras.yaml`:
+
+```yaml
+sulu_admin_extras:
+    publish_state_indicator:
+        enabled: true
+        draft_color: '#ffc107'
+        published_color: '#198754'
+        not_published_color: '#6c757d'
+        enable_offset: false
+        offset_width: 28
+```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `enabled` | `true` | `false` shows no dots; Sulu then shows its own indicator again. |
+| `draft_color` | `null` | CSS color of the second dot of a draft; `null` = Sulu's yellow. |
+| `published_color` | `null` | CSS color of the published dot; `null` = Sulu's green. |
+| `not_published_color` | `null` | CSS color of the not published dot; `null` = Sulu's yellow. |
+| `enable_offset` | `false` | Indents the dots when there is no `ghost_locale_indicator` column next to them; rows with a ghost locale are not indented. |
+| `offset_width` | `28` | Width of the indent in pixels. |

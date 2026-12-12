@@ -35,3 +35,5 @@ Use the `slider_range` type in your property definitions.
 | `max`           | integer | `100`   | The maximum value of the slider. |
 | `step`          | integer | `1`     | The increment/decrement step size. |
 | `default_value` | integer | `null`  | The value pre-selected if the field is empty. |
+| `display_mode`  | string  | `input` | How the value is shown: `input` (input field next to it), `floating` (above the thumb), `inline` (between min and max), `below` (underneath), `none` (not at all). |
+| `show_labels`   | boolean | `true`  | Min and max below the slider; `false` by default with `display_mode` `none`. |

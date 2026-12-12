@@ -201,7 +201,7 @@ class MediaPicker extends React.Component<FieldTypeProps<Value>> {
                             {translate('sulu_media.download_media')}
                         </Button>
                         <Button icon="su-trash-alt" onClick={this.handleDeleteClick} skin="link">
-                            {translate('sulu_media.delete_media')}
+                            {translate('sulu_admin_extras.media_picker.remove_selection')}
                         </Button>
                     </div>
                 }
@@ -220,9 +220,9 @@ class MediaPicker extends React.Component<FieldTypeProps<Value>> {
                     onCancel={this.handleDeleteDialogCancel}
                     onConfirm={this.handleDeleteDialogConfirm}
                     open={this.deleteDialogOpen}
-                    title={translate('sulu_media.delete_media_warning_title')}
+                    title={translate('sulu_admin_extras.media_picker.remove_selection_title')}
                 >
-                    {translate('sulu_media.delete_media_warning_text')}
+                    {translate('sulu_admin_extras.media_picker.remove_selection_text')}
                 </Dialog>
             </div>
         );

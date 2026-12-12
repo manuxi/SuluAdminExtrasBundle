@@ -6,6 +6,12 @@ sulu_admin_extras:
         # Enable offset when not using ghost_locale_indicator as separate column
         enable_offset: false
         # offset_width: 28
+        # false: no dots, Sulu shows its own indicator
+        # enabled: true
+        # CSS colors of the dots; unset: the colors of Sulu
+        # draft_color: '#ffc107'
+        # published_color: '#198754'
+        # not_published_color: '#6c757d'
 
     star_rating:
         # Show numeric value next to stars (e.g. "★★★☆☆ (3/5)")

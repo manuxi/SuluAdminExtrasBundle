@@ -120,9 +120,28 @@ Error: The key "star_rating" has already been used for another field
 ---
 
 ## ⚙️ Konfiguration
-Die Standard-Konfigurationsdatei kann kopiert werden:
-```bash
-cp vendor/manuxi/sulu-admin-extras-bundle/src/Resources/config/default.yaml config/packages/sulu_admin_extras.yaml
+Das Bundle lädt seine Standardwerte selbst (`src/Resources/config/default.yaml`, Paletten inklusive). Für Änderungen `config/packages/sulu_admin_extras.yaml` anlegen und nur die Schlüssel eintragen, die abweichen sollen, zum Beispiel:
+```yaml
+sulu_admin_extras:
+    publish_state_indicator:
+        enable_offset: true
 ```
 
 Siehe [docs](docs/) für detaillierte Konfigurationsoptionen.
+
+## 🧩 JavaScript-Schnittstelle
+
+Neben den Transformern und Feldtypen (siehe `export` in `src/Resources/js/index.js`) bringt das Bundle einen Drawer mit, der von rechts hereinfährt. Er steht als `window.suluAdminExtras.Drawer`, `.drawerStore` und `.drawerRegistry` bereit oder als Import aus `sulu-admin-extras-bundle`:
+
+```javascript
+import {drawerRegistry, drawerStore} from 'sulu-admin-extras-bundle';
+
+// eine React-Komponente, die die props und onClose bekommt
+drawerRegistry.add('my_details', MyDetails);
+
+// öffnen und schließen
+drawerStore.openDrawer('my_details', {id: 42});
+drawerStore.closeDrawer();
+```
+
+Den Drawer selbst (`<Drawer />`) bindet das Bundle nicht ein; er wird einmal in der View gerendert, die ihn nutzt.

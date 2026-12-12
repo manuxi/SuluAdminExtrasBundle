@@ -50,7 +50,7 @@ class DateTimeEnd extends AbstractDateTime {
                     const data = formInspector.formStore.data;
                     return {
                         start: data[this.getStartField()],
-                        end: data['end'],
+                        end: data[this.getOwnField()],
                         resource: data[this.getResourceField()],
                     };
                 },
@@ -98,6 +98,13 @@ class DateTimeEnd extends AbstractDateTime {
         return this.props.schemaOptions?.start_date_field?.value || 'start';
     }
 
+    // The name of this field (last part of its data path), so the end may be called anything.
+    getOwnField() {
+        const name = (this.props.dataPath || '').split('/').pop();
+
+        return name || 'end';
+    }
+
     getResourceField() {
         return this.props.schemaOptions?.collision_resource_field?.value || 'resource';
     }
@@ -139,7 +146,7 @@ class DateTimeEnd extends AbstractDateTime {
 
         const data = formInspector.formStore.data;
         const start = data[this.getStartField()];
-        const end = data['end'];
+        const end = data[this.getOwnField()];
         const resource = data[this.getResourceField()];
 
         if (!start || !end || !resource) {
