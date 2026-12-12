@@ -2,7 +2,7 @@
 
 All notable changes to this bundle. Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.10.0] - Unreleased
 
 ### Fixed
 - Publish State: `enabled`, `draft_color`, `published_color` and `not_published_color` take effect. `enabled: false` shows no dots, so Sulu's own indicator stays; the colors become CSS variables. The color defaults are now `null` (Sulu's green and yellow, as before).
