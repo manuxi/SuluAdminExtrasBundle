@@ -24,9 +24,15 @@ sulu_admin:
 ```
 
 Der Ordner enthält eine `.svg`-Datei pro Icon, z. B. aus dem `icons/`-Verzeichnis des npm-Pakets
-`bootstrap-icons` (die gewünschten Dateien kopieren, `id` = Dateiname ohne `.svg`). Das vollständige
-Konfigurationsformat (auch `icomoon://`) steht in [Sulus eigener
-Doku](https://docs.sulu.io/en/latest/book/fields.html#single_icon_selection).
+`bootstrap-icons` (die gewünschten Dateien kopieren, `id` = Dateiname ohne `.svg`).
+
+[Bootstrap Icons](https://github.com/twbs/icons) steht unter der MIT-Lizenz (Copyright The Bootstrap Authors).
+Sie verlangt, dass Copyright-Vermerk und Lizenztext bei jeder Kopie bleiben: Kopiere deshalb die Datei `LICENSE`
+des Pakets mit in den Icon-Ordner. Sulu liest dort nur `.svg`-Dateien, sie erscheint also nicht als Icon. Bei
+jedem anderen Icon-Set gilt dessen eigene Lizenz.
+
+Das vollständige Konfigurationsformat (auch `icomoon://`) steht in
+[Sulus eigener Doku](https://docs.sulu.io/en/latest/book/fields.html#single_icon_selection).
 
 ## Verwendung im Formular-XML
 
@@ -55,11 +61,17 @@ Eine kompakte Zeile (Icon + Name, wie Sulus eigenes `single_media_selection`): e
 Auswahl-Overlay, der Papierkorb rechts entfernt die Auswahl. Das Vorschau-Icon wird einmal über Sulus eigenen
 `GET /admin/api/icons`-Endpunkt geladen (denselben, den das Overlay nutzt) und zwischengespeichert.
 
+Lässt sich das gespeicherte Icon nicht laden, etwa weil es im Icon-Set nicht mehr vorhanden ist, steht neben
+dem Warndreieck „Icon nicht gefunden“.
+
 ## Auswahl-Overlay
 
 Dasselbe Overlay, dieselbe Suche/Pagination/REST-Ladelogik wie Sulu-Core – nur die Icon-Kacheln sind durch ein
 festes Raster ersetzt (Sulus eigene Kacheln brechen in eine Flex-Zeile mit unterschiedlicher Höhe um, was bei
 ein paar tausend Icons unruhig aussieht).
+
+Die Kacheln lassen sich mit der Tastatur bedienen: mit Tab ansteuern, mit Enter oder der Leertaste auswählen.
+Am schnellsten geht es, wenn man vorher über die Suche eingrenzt.
 
 ## Twig
 
@@ -93,10 +105,12 @@ Ausgabe: das eigene SVG-Markup des Icons, mit überschriebenen `width`/`height`/
 | `class`    | –        | Zusätzliche CSS-Klassen                                                        |
 | `size`     | `1em`    | `width`/`height`-Attribute; CSS-`width`/`height` überschreiben sie              |
 | `title`    | –        | Barrierefreie Beschriftung (`role="img"`); ohne ist das Icon `aria-hidden`     |
-| `icon_set` | –        | Nur bei einem reinen String-Wert ohne `pool:`-Präfix (fest verdrahtete Icons)   |
+| `icon_set` | –        | Nur bei einem Icon-Namen ohne `icon_set:` davor (fest verdrahtete Icons)        |
 
 Die Farbe folgt `currentColor`. Ein unbekanntes Icon gibt nichts aus; mit `kernel.debug` wirft es stattdessen
 einen Fehler, damit Tippfehler in Templates auffallen.
+
+Ein Icon-Set wird pro Anfrage nur einmal gelesen, auch wenn eine Seite viele Icons ausgibt.
 
 ## Wie die Überschreibung funktioniert
 
