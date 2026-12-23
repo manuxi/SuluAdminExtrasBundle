@@ -28,11 +28,18 @@ type State = {
  */
 @observer
 class IconSelection extends React.Component<Props, State> {
-    state: State = {
-        content: undefined,
-        loading: false,
-        overlayOpen: false,
-    };
+    state: State;
+
+    constructor(props: Props) {
+        super(props);
+
+        this.state = {
+            content: undefined,
+            // loading from the first render on, so that the field does not claim a missing icon before it looked
+            loading: !!props.value && !!this.iconSet,
+            overlayOpen: false,
+        };
+    }
 
     @computed get locale(): IObservableValue<string> {
         const {formInspector} = this.props;
@@ -102,7 +109,8 @@ class IconSelection extends React.Component<Props, State> {
         const {disabled, error, value} = this.props;
         const {iconSet} = this;
         const {content, loading, overlayOpen} = this.state;
-        const missing = !content && !loading;
+        // without an "icon_set" nothing was looked up, so nothing is known to be missing
+        const missing = !!iconSet && !content && !loading;
 
         return (
             <React.Fragment>
@@ -125,11 +133,13 @@ class IconSelection extends React.Component<Props, State> {
                                 <span className={styles.icon} dangerouslySetInnerHTML={{__html: content}} />
                             }
                             {!content && loading &&
-                                <Icon className={styles.icon} name="su-process" />
+                                <span aria-hidden={true} className={styles.icon}>
+                                    <Icon name="su-process" />
+                                </span>
                             }
                             {missing &&
-                                <span aria-hidden="true">
-                                    <Icon className={styles.icon} name="su-exclamation-triangle" />
+                                <span aria-hidden={true} className={styles.icon}>
+                                    <Icon name="su-exclamation-triangle" />
                                 </span>
                             }
                             <div className={styles.name}>{value}</div>
@@ -137,6 +147,11 @@ class IconSelection extends React.Component<Props, State> {
                                 <div className={styles.hint}>
                                     {translate('sulu_admin_extras.icon_selection.missing')}
                                 </div>
+                            }
+                            {missing &&
+                                <span className={styles.screenReaderOnly}>
+                                    {translate('sulu_admin_extras.icon_selection.missing_info')}
+                                </span>
                             }
                         </div>
                     }
