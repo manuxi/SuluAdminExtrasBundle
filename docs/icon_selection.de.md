@@ -27,8 +27,8 @@ Der Ordner enthält eine `.svg`-Datei pro Icon, z. B. aus dem `icons/`-Verzeichn
 `bootstrap-icons` (die gewünschten Dateien kopieren, `id` = Dateiname ohne `.svg`).
 
 [Bootstrap Icons](https://github.com/twbs/icons) steht unter der MIT-Lizenz (Copyright The Bootstrap Authors).
-Sie verlangt, dass Copyright-Vermerk und Lizenztext bei jeder Kopie bleiben: Kopiere deshalb die Datei `LICENSE`
-des Pakets mit in den Icon-Ordner. Sulu liest dort nur `.svg`-Dateien, sie erscheint also nicht als Icon. Bei
+Sie verlangt, dass Copyright-Vermerk und Lizenztext bei jeder Kopie bleiben. Deshalb die Datei `LICENSE` des
+Pakets mit in den Icon-Ordner kopieren. Sulu liest dort nur `.svg`-Dateien, sie erscheint also nicht als Icon. Bei
 jedem anderen Icon-Set gilt dessen eigene Lizenz.
 
 Das vollständige Konfigurationsformat (auch `icomoon://`) steht in
@@ -71,7 +71,7 @@ festes Raster ersetzt (Sulus eigene Kacheln brechen in eine Flex-Zeile mit unter
 ein paar tausend Icons unruhig aussieht).
 
 Die Kacheln lassen sich mit der Tastatur bedienen: mit Tab ansteuern, mit Enter oder der Leertaste auswählen.
-Am schnellsten geht es, wenn man vorher über die Suche eingrenzt.
+Am schnellsten geht es nach vorherigem Eingrenzen über die Suche.
 
 ## Twig
 
