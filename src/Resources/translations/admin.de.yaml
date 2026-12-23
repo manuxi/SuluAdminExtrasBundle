@@ -164,3 +164,7 @@ sulu_admin_extras:
         remove_selection: "Auswahl entfernen"
         remove_selection_title: "Auswahl entfernen?"
         remove_selection_text: "Das Medium wird nur aus diesem Feld entfernt. Die Datei bleibt in der Medienbibliothek."
+
+    icon_selection:
+        missing: "Icon nicht gefunden"
+        missing_info: "Die Vorschau konnte nicht geladen werden. Falls es dieses Icon nicht mehr gibt, bitte ein anderes auswählen."

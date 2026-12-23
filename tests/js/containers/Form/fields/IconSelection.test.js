@@ -76,6 +76,27 @@ describe('IconSelection', () => {
         expect(container.querySelector('[data-icon="su-exclamation-triangle"]')).not.toBeNull();
     });
 
+    test('explains a missing icon in words, not only with the warning triangle', async() => {
+        iconContentStore.load.mockResolvedValue(undefined);
+
+        render(<IconSelection {...fieldTypeDefaultProps} schemaOptions={schemaOptions} value="does-not-exist" />);
+
+        const hint = await screen.findByText('sulu_admin_extras.icon_selection.missing');
+        expect(hint).toBeVisible();
+        expect(hint.closest('[title]')).toHaveAttribute('title', 'sulu_admin_extras.icon_selection.missing_info');
+    });
+
+    test('shows no hint while the preview is loading or once it is there', async() => {
+        const {container} = render(
+            <IconSelection {...fieldTypeDefaultProps} schemaOptions={schemaOptions} value="calendar-heart" />
+        );
+
+        expect(screen.queryByText('sulu_admin_extras.icon_selection.missing')).not.toBeInTheDocument();
+        await waitFor(() => expect(container.querySelector('svg')).not.toBeNull());
+        expect(screen.queryByText('sulu_admin_extras.icon_selection.missing')).not.toBeInTheDocument();
+        expect(container.querySelector('[title]')).toBeNull();
+    });
+
     test('removes the icon', () => {
         const onChange = jest.fn();
         const onFinish = jest.fn();

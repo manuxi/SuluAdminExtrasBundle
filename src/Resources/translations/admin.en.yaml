@@ -164,3 +164,7 @@ sulu_admin_extras:
         remove_selection: "Remove selection"
         remove_selection_title: "Remove selection?"
         remove_selection_text: "The media is only removed from this field. The file stays in the media library."
+
+    icon_selection:
+        missing: "Icon not found"
+        missing_info: "The preview could not be loaded. If this icon no longer exists, please choose another one."

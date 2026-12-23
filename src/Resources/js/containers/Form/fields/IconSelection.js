@@ -102,6 +102,7 @@ class IconSelection extends React.Component<Props, State> {
         const {disabled, error, value} = this.props;
         const {iconSet} = this;
         const {content, loading, overlayOpen} = this.state;
+        const missing = !content && !loading;
 
         return (
             <React.Fragment>
@@ -116,17 +117,27 @@ class IconSelection extends React.Component<Props, State> {
                     valid={!error}
                 >
                     {value &&
-                        <div className={styles.iconItem}>
+                        <div
+                            className={styles.iconItem}
+                            title={missing ? translate('sulu_admin_extras.icon_selection.missing_info') : undefined}
+                        >
                             {content &&
                                 <span className={styles.icon} dangerouslySetInnerHTML={{__html: content}} />
                             }
                             {!content && loading &&
                                 <Icon className={styles.icon} name="su-process" />
                             }
-                            {!content && !loading &&
-                                <Icon className={styles.icon} name="su-exclamation-triangle" />
+                            {missing &&
+                                <span aria-hidden="true">
+                                    <Icon className={styles.icon} name="su-exclamation-triangle" />
+                                </span>
                             }
                             <div className={styles.name}>{value}</div>
+                            {missing &&
+                                <div className={styles.hint}>
+                                    {translate('sulu_admin_extras.icon_selection.missing')}
+                                </div>
+                            }
                         </div>
                     }
                 </SingleItemSelection>

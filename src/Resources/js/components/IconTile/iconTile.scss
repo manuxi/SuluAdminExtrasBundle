@@ -16,6 +16,12 @@
         border-color: $silver;
     }
 
+    /* Sulu switches all outlines off, so keyboard users need their own focus frame */
+    &:focus-visible {
+        outline: 2px solid $shakespeare;
+        outline-offset: 1px;
+    }
+
     &.selected {
         border-color: $shakespeare;
         background: rgba($shakespeare, .08);
