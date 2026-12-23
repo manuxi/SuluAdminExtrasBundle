@@ -1,6 +1,6 @@
 {
     "name": "@manuxi/sulu-admin-extras-bundle",
-    "version": "1.0.0",
+    "version": "1.10.1",
     "description": "Admin UI extensions for Sulu CMS - Content Types and List Field Transformers",
     "main": "js/index.js",
     "keywords": [
