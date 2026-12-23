@@ -5,14 +5,15 @@ declare(strict_types=1);
 namespace Manuxi\SuluAdminExtrasBundle\Icon;
 
 use Sulu\Bundle\AdminBundle\Icon\IconProviderInterface;
+use Symfony\Contracts\Service\ResetInterface;
 
-final class IconSetResolver
+final class IconSetResolver implements ResetInterface
 {
     /**
      * Icon set name => icon id => SVG content. Filled once per set and request, because a set holds up to a few
      * thousand icons and templates ask for them one by one.
      *
-     * @var array<string, array<string, string>>
+     * @var array<string, array<string, string>|null>
      */
     private array $icons = [];
 
@@ -56,9 +57,9 @@ final class IconSetResolver
             return null;
         }
 
-        [$provider, $path] = array_pad(explode('://', $definition, 2), 2, '');
+        [$provider, $path] = \array_pad(\explode('://', $definition, 2), 2, '');
         $providers = $this->iconProviders instanceof \Traversable
-            ? iterator_to_array($this->iconProviders)
+            ? \iterator_to_array($this->iconProviders)
             : $this->iconProviders;
 
         if (!isset($providers[$provider])) {

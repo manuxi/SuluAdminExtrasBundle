@@ -12,6 +12,7 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Loader\YamlFileLoader;
+use Symfony\Contracts\Service\ResetInterface;
 
 class IconSetResolverTest extends TestCase
 {
@@ -31,7 +32,10 @@ class IconSetResolverTest extends TestCase
     public function testLoadsASetOnlyOnce(): void
     {
         $this->assertTrue($this->resolver->iconExists('first', 'house'));
-        $this->assertSame('<svg viewBox="0 0 16 16"><path d="M2 3"/></svg>', $this->resolver->resolveContent('first', 'house'));
+        $this->assertSame(
+            '<svg viewBox="0 0 16 16"><path d="M2 3"/></svg>',
+            $this->resolver->resolveContent('first', 'house'),
+        );
         $this->assertNotNull($this->resolver->resolveContent('first', 'calendar-heart'));
         $this->assertNull($this->resolver->resolveContent('first', 'does-not-exist'));
 
@@ -91,6 +95,9 @@ class IconSetResolverTest extends TestCase
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../../../src/Resources/config'));
         $loader->load('services.yaml');
 
-        $this->assertSame([['method' => 'reset']], $container->getDefinition(IconSetResolver::class)->getTag('kernel.reset'));
+        $tags = $container->getDefinition(IconSetResolver::class)->getTag('kernel.reset');
+
+        $this->assertSame([['method' => 'reset']], $tags);
+        $this->assertInstanceOf(ResetInterface::class, $this->resolver);
     }
 }
