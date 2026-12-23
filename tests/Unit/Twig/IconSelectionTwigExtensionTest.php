@@ -41,7 +41,7 @@ class IconSelectionTwigExtensionTest extends TestCase
         $this->assertStringContainsString('<path d="M2 3"/>', $html);
     }
 
-    public function testPoolPrefixedName(): void
+    public function testSetPrefixedName(): void
     {
         $html = $this->createExtension()->renderIcon('bootstrap-icons:house');
 
