@@ -25,16 +25,16 @@ export default class IconTile extends React.PureComponent<Props> {
         const {id, content, isSelected} = this.props;
 
         return (
-            <div
+            <button
+                aria-pressed={isSelected}
                 className={classNames(iconTileStyles.tile, {[iconTileStyles.selected]: isSelected})}
                 onClick={this.handleClick}
-                role="button"
-                tabIndex="0"
                 title={id}
+                type="button"
             >
                 <span className={iconTileStyles.icon} dangerouslySetInnerHTML={{__html: content}} />
                 <span className={iconTileStyles.name}>{id}</span>
-            </div>
+            </button>
         );
     }
 }

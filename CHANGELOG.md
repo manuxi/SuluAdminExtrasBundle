@@ -2,6 +2,18 @@
 
 All notable changes to this bundle. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.10.1] - 2026-12-24
+
+### Fixed
+- Icon Selection: the icon tiles of the picker can be selected with Enter and Space (Space no longer scrolls), show a focus frame and tell screen readers whether they are selected.
+- Icon Selection: a field whose stored icon cannot be loaded says "Icon not found" next to the warning triangle, with an explanation as tooltip and for screen readers. Without an `icon_set` parameter it shows no warning.
+
+### Changed
+- Icon Selection: `sulu_icon()` and the property resolver read an icon set once per request instead of searching it on every call.
+
+### Documentation
+- Icon Selection: the docs mentioned a `pool:` prefix that never existed; the prefix is the icon set name (`icon_set:name`). License note for Bootstrap Icons.
+
 ## [1.10.0] - 2026-12-12
 
 ### Fixed

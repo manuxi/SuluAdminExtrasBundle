@@ -7,13 +7,23 @@
     justify-content: center;
     gap: 8px;
     height: 96px;
+    min-width: 0;
     padding: 8px;
     border: 1px solid transparent;
     border-radius: 4px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
 
     &:hover {
         border-color: $silver;
+    }
+
+    /* Sulu switches all outlines off, so keyboard users need their own focus frame */
+    &:focus-visible {
+        outline: 2px solid $shakespeare;
+        outline-offset: 1px;
     }
 
     &.selected {

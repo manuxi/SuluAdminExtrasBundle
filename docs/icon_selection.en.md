@@ -22,7 +22,14 @@ sulu_admin:
 ```
 
 The folder holds one `.svg` file per icon, e.g. from the `bootstrap-icons` npm package's `icons/` directory
-(copy the files you want to ship, `id` = filename without `.svg`). See [Sulu's icon set
+(copy the files you want to ship, `id` = filename without `.svg`).
+
+[Bootstrap Icons](https://github.com/twbs/icons) is published under the MIT license (copyright The Bootstrap
+Authors). It requires the copyright notice and license text to stay with every copy, so copy the package's
+`LICENSE` file into the icon folder as well. Sulu reads only `.svg` files there, so it does not show up as an
+icon. Any other icon set comes with its own license.
+
+See [Sulu's icon set
 docs](https://docs.sulu.io/en/latest/book/fields.html#single_icon_selection) for the full config format
 (`icomoon://` is supported the same way).
 
@@ -53,10 +60,16 @@ A compact row (icon + name, like Sulu's own `single_media_selection`): a button 
 overlay, the trash icon on the right clears the selection. The preview icon is fetched once from Sulu's own
 `GET /admin/api/icons` endpoint (the same one the overlay uses) and cached.
 
+If the stored icon cannot be loaded, for example because it no longer exists in its set, the field says "Icon
+not found" next to the warning triangle.
+
 ## Picker overlay
 
 Same overlay, same search/pagination/REST loading as Sulu core - only the icon tiles are replaced with a fixed
 grid (Sulu core's own tiles wrap onto a variable-height flex row, which looks ragged with a few thousand icons).
+
+The tiles work with the keyboard: reach them with Tab, select with Enter or Space. Narrowing the grid with the
+search first is the quickest way.
 
 ## Twig
 
@@ -89,10 +102,12 @@ kept, e.g.:
 | `class`    | –       | Additional CSS classes                                                   |
 | `size`     | `1em`   | `width`/`height` attributes; CSS `width`/`height` override them          |
 | `title`    | –       | Accessible label (`role="img"`); without it the icon is `aria-hidden`   |
-| `icon_set` | –       | Only for a plain string value without a `pool:` prefix (hard-coded icons) |
+| `icon_set` | –       | Only for an icon name without `icon_set:` in front (hard-coded icons)    |
 
 Color follows `currentColor`. An unknown icon renders nothing; with `kernel.debug` enabled it throws instead, so
 typos in templates show up.
+
+Each icon set is read only once per request, however many icons a page prints.
 
 ## How the override works
 

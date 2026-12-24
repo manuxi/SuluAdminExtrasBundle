@@ -65,6 +65,8 @@ services:
         arguments:
             $iconSets: '%sulu_admin.icon_sets%'
             $iconProviders: !tagged_iterator { tag: 'sulu_admin.icon_provider', index_by: 'type' }
+        tags:
+            - { name: 'kernel.reset', method: 'reset' }
 
     Manuxi\SuluAdminExtrasBundle\Content\Type\IconSelectionPropertyResolver:
         tags:

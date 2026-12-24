@@ -18,9 +18,24 @@
     }
 }
 
-.name {
+.name,
+.hint {
     margin-left: 10px;
     overflow: hidden;
     text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hint {
+    font-weight: bold;
+}
+
+/* there for screen readers, which do not read the title of the field */
+.screenReaderOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
     white-space: nowrap;
 }
